@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bato, Papel, Gunting - Move On Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-accent: #4CAF50;
+            --secondary-accent: #F44336;
+            --neutral-accent: #FFEB3B;
+            --button-bg: #2196F3;
+            --bg-color: #F5F5F5;
+            --text-primary: #333333;
+            --text-secondary: #BBBBBB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .game-container {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Baloo 2', cursive;
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .level-container {
+            margin-bottom: 20px;
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.5em;
+            font-weight: 500;
+        }
+
+        .level-bar {
+            width: 100%;
+            height: 20px;
+            background-color: var(--text-secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .level-progress {
+            height: 100%;
+            background-color: var(--button-bg);
+            width: 1%;
+            transition: width 0.5s ease;
+        }
+
+        .scoreboard {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            background-color: rgba(33, 150, 243, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .score-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .score-label {
+            font-size: 0.9em;
+            color: var(--text-secondary);
+        }
+
+        .score-value {
+            font-size: 1.8em;
+            font-weight: 700;
+            font-family: 'Baloo 2', cursive;
+        }
+
+        .choices {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .choice-btn {
+            background-color: var(--button-bg);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 20px;
+            font-size: 1.2em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .choice-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(33, 150, 243, 0.3);
+        }
+
+        .choice-btn:active {
+            transform: translateY(2px);
+        }
+
+        .choice-icon {
+            font-size: 2em;
+        }
+
+        .result-container {
+            margin: 30px 0;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .result-message {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .win {
+            color: var(--main-accent);
+            background-color: rgba(76, 175, 80, 0.1);
+        }
+
+        .lose {
+            color: var(--secondary-accent);
+            background-color: rgba(244, 67, 54, 0.1);
+        }
+
+        .draw {
+            color: var(--neutral-accent);
+            background-color: rgba(255, 235, 59, 0.1);
+        }
+
+        .interpretation {
+            font-size: 1em;
+            margin-top: 10px;
+            max-width: 80%;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .control-btn {
+            background-color: var(--text-secondary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background-color: var(--text-primary);
+        }
+
+        .sound-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--button-bg);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.2em;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .sound-toggle:hover {
+            background-color: #1976D2;
+        }
+
+        @media (max-width: 600px) {
+            .choices {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .choice-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="sound-toggle" id="soundToggle">🔊</button>
+    
+    <div class="game-container">
+        <h1>Bato, Papel, Gunting</h1>
+        
+        <div class="level-container">
+            Level: <span id="currentLevel">1</span> / 100
+            <div class="level-bar">
+                <div class="level-progress" id="levelProgress"></div>
+            </div>
+        </div>
+        
+        <div class="scoreboard">
+            <div class="score-item">
+                <span class="score-label">Player</span>
+                <span class="score-value" id="playerScore">0</span>
+            </div>
+            <div class="score-item">
+                <span class="score-label">Computer</span>
+                <span class="score-value" id="computerScore">0</span>
+            </div>
+            <div class="score-item">
+                <span class="score-label">Wins</span>
+                <span class="score-value" id="wins">0</span>
+            </div>
+            <div class="score-item">
+                <span class="score-label">Losses</span>
+                <span class="score-value" id="losses">0</span>
+            </div>
+            <div class="score-item">
+                <span class="score-label">Draws</span>
+                <span class="score-value" id="draws">0</span>
+            </div>
+        </div>
+        
+        <div class="choices">
+            <button class="choice-btn" id="rock">
+                <span class="choice-icon">✊</span>
+                <span>Bato</span>
+            </button>
+            <button class="choice-btn" id="paper">
+                <span class="choice-icon">✋</span>
+                <span>Papel</span>
+            </button>
+            <button class="choice-btn" id="scissors">
+                <span class="choice-icon">✌️</span>
+                <span>Gunting</span>
+            </button>
+        </div>
+        
+        <div class="result-container">
+            <div class="result-message" id="resultMessage">Pumili ng iyong move!</div>
+            <div class="interpretation" id="interpretation"></div>
+        </div>
+        
+        <div class="controls">
+            <button class="control-btn" id="resetBtn">Reset Game</button>
+            <button class="control-btn" id="nextLevelBtn" style="display: none;">Next Level</button>
+        </div>
+    </div>
+
+    <script>
+        // Game state
+        let gameState = {
+            currentLevel: 1,
+            playerScore: 0,
+            computerScore: 0,
+            wins: 0,
+            losses: 0,
+            draws: 0,
+            soundEnabled: true,
+            gameCompleted: false
+        };
+
+        // Sound effects
+        const sounds = {
+            click: new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAA'),
+            win: new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAA'),
+            lose: new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAA'),
+            draw: new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAA'),
+            levelUp: new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAA')
+        };
+
+        // Move interpretations
+        const moveInterpretations = {
+            rock: "Move on - Letting go of the past",
+            paper: "Hindi nakamove on sa ex kahit may iba na - Still holding on",
+            scissors: "Iwan si ex, mahal ko sina third party - Choosing new love"
+        };
+
+        // DOM elements
+        const elements = {
+            currentLevel: document.getElementById('currentLevel'),
+            levelProgress: document.getElementById('levelProgress'),
+            playerScore: document.getElementById('playerScore'),
+            computerScore: document.getElementById('computerScore'),
+            wins: document.getElementById('wins'),
+            losses: document.getElementById('losses'),
+            draws: document.getElementById('draws'),
+            resultMessage: document.getElementById('resultMessage'),
+            interpretation: document.getElementById('interpretation'),
+            resetBtn: document.getElementById('resetBtn'),
+            nextLevelBtn: document.getElementById('nextLevelBtn'),
+            soundToggle: document.getElementById('soundToggle'),
+            rockBtn: document.getElementById('rock'),
+            paperBtn: document.getElementById('paper'),
+            scissorsBtn: document.getElementById('scissors')
+        };
+
+        // Initialize game
+        function initGame() {
+            updateUI();
+            elements.nextLevelBtn.style.display = 'none';
+            
+            // Add event listeners
+            elements.rockBtn.addEventListener('click', () => playGame('rock'));
+            elements.paperBtn.addEventListener('click', () => playGame('paper'));
+            elements.scissorsBtn.addEventListener('click', () => playGame('scissors'));
+            elements.resetBtn.addEventListener('click', resetGame);
+            elements.nextLevelBtn.addEventListener('click', nextLevel);
+            elements.soundToggle.addEventListener('click', toggleSound);
+        }
+
+        // Play game function
+        function playGame(playerChoice) {
+            if (gameState.gameCompleted) return;
+            
+            playSound('click');
+            
+            const choices = ['rock', 'paper', 'scissors'];
+            const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+            
+            const result = determineWinner(playerChoice, computerChoice);
+            updateGameState(result);
+            displayResult(result, playerChoice, computerChoice);
+            updateUI();
+            
+            if (result === 'win') {
+                elements.nextLevelBtn.style.display = 'inline-block';
+            }
+        }
+
+        // Determine winner
+        function determineWinner(player, computer) {
+            if (player === computer) return 'draw';
+            
+            if (
+                (player === 'rock' && computer === 'scissors') ||
+                (player === 'paper' && computer === 'rock') ||
+                (player === 'scissors' && computer === 'paper')
+            ) {
+                return 'win';
+            }
+            
+            return 'lose';
+        }
+
+        // Update game state
+        function updateGameState(result) {
+            if (result === 'win') {
+                gameState.wins++;
+                gameState.playerScore++;
+                playSound('win');
+                speak("Panalo ka! Ang iyong move ay epektibo!");
+            } else if (result === 'lose') {
+                gameState.losses++;
+                gameState.computerScore++;
+                playSound('lose');
+                speak("Talo ka! Subukan ulit sa susunod na level.");
+            } else {
+                gameState.draws++;
+                playSound('draw');
+                speak("Tablado! Parehas kayong move.");
+            }
+        }
+
+        // Display result
+        function displayResult(result, playerChoice, computerChoice) {
+            elements.resultMessage.className = `result-message ${result}`;
+            
+            if (result === 'win') {
+                elements.resultMessage.textContent = "Panalo ka!";
+            } else if (result === 'lose') {
+                elements.resultMessage.textContent = "Talo ka!";
+            } else {
+                elements.resultMessage.textContent = "Tablado!";
+            }
+            
+            elements.interpretation.innerHTML = `
+                <p><strong>Iyo:</strong> ${moveInterpretations[playerChoice]}</p>
+                <p><strong>Computer:</strong> ${moveInterpretations[computerChoice]}</p>
+            `;
+        }
+
+        // Update UI
+        function updateUI() {
+            elements.currentLevel.textContent = gameState.currentLevel;
+            elements.levelProgress.style.width = `${gameState.currentLevel}%`;
+            elements.playerScore.textContent = gameState.playerScore;
+            elements.computerScore.textContent = gameState.computerScore;
+            elements.wins.textContent = gameState.wins;
+            elements.losses.textContent = gameState.losses;
+            elements.draws.textContent = gameState.drawes;
+        }
+
+        // Next level
+        function nextLevel() {
+            if (gameState.currentLevel < 100) {
+                gameState.currentLevel++;
+                elements.nextLevelBtn.style.display = 'none';
+                elements.resultMessage.textContent = "Pumili ng iyong move!";
+                elements.resultMessage.className = "result-message";
+                elements.interpretation.textContent = "";
+                updateUI();
+                playSound('levelUp');
+                speak(`Level ${gameState.currentLevel} na! Pumili ng iyong move.`);
+            } else {
+                gameState.gameCompleted = true;
+                elements.resultMessage.textContent = "Natapos mo na ang lahat ng 100 levels!";
+                elements.resultMessage.className = "result-message win";
+                elements.interpretation.textContent = "Congratulations! You've mastered the art of moving on!";
+                elements.nextLevelBtn.style.display = 'none';
+                playSound('win');
+                speak("Congratulations! Natapos mo na ang lahat ng 100 levels! Master ka na sa pag-move on!");
+            }
+        }
+
+        // Reset game
+        function resetGame() {
+            gameState = {
+                currentLevel: 1,
+                playerScore: 0,
+                computerScore: 0,
+                wins: 0,
+                losses: 0,
+                draws: 0,
+                soundEnabled: gameState.soundEnabled,
+                gameCompleted: false
+            };
+            
+            elements.nextLevelBtn.style.display = 'none';
+            elements.resultMessage.textContent = "Pumili ng iyong move!";
+            elements.resultMessage.className = "result-message";
+            elements.interpretation.textContent = "";
+            updateUI();
+            playSound('click');
+            speak("Game na-reset. Magsimula ulit sa level 1.");
+        }
+
+        // Toggle sound
+        function toggleSound() {
+            gameState.soundEnabled = !gameState.soundEnabled;
+            elements.soundToggle.textContent = gameState.soundEnabled ? "🔊" : "🔇";
+            playSound('click');
+        }
+
+        // Play sound
+        function playSound(soundName) {
+            if (gameState.soundEnabled && sounds[soundName]) {
+                sounds[soundName].play().catch(e => console.log("Sound play error:", e));
+            }
+        }
+
+        // Text-to-speech
+        function speak(text) {
+            if (gameState.soundEnabled && 'speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'fil-PH';
+                utterance.rate = 1.0;
+                utterance.pitch = 1.0;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Initialize the game when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>
